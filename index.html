@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Sounak Poddar</title>
+    <meta name="description" content="Portfolio of Sounak Poddar - B.Tech AI/ML student focused on engineering, AI systems, and applied projects.">
+    <meta name="keywords" content="Sounak Poddar, AI/ML, Engineering Student, Portfolio, SentIQ">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Sounak Poddar - AI & ML Portfolio">
+    <meta property="og:description" content="Engineering student pursuing B.Tech in Artificial Intelligence and Machine Learning. Creator of SentIQ AI Laboratories.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sounakpoddar.com/">
+    <meta property="og:image" content="https://i.ibb.co/gyC0wyD/heylogojpg.jpg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Dark-first color system (default) */
+            --bg-primary: #050505;
+            --bg-secondary: #0a0a0b;
+            --bg-tertiary: #121214;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-accent: #ffffff;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #c4b5fd;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --hover-bg: rgba(255, 255, 255, 0.03);
+            --hover-border: rgba(255, 255, 255, 0.15);
+            
+            /* Typography */
+            --primary-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --heading-font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-size-base: 16px;
+            --font-size-sm: 14px;
+            --font-size-lg: 18px;
+            --font-size-xl: 24px;
+            --font-size-2xl: 32px;
+            --font-size-3xl: 48px;
+            
+            /* Spacing scale */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+            
+            /* Animation */
+            --duration-fast: 300ms;
+            --duration-base: 600ms;
+            --duration-slow: 900ms;
+            --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            
+            /* Responsive */
+            --container-width: 1280px;
+        }
+
+        /* Light mode color overrides */
+        body.light-mode {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f4f4f5;
+            --text-primary: #09090b;
+            --text-secondary: #52525b;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --hover-bg: rgba(0, 0, 0, 0.03);
+            --hover-border: rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Keep navbar text white in light mode for readability */
+        body.light-mode .navbar {
+            background: rgba(10, 10, 10, 0.9);
+        }
+        
+        body.light-mode .navbar a {
+            color: #b0b0b0;
+        }
+        
+        body.light-mode .navbar a:hover,
+        body.light-mode .navbar a:focus {
+            color: #ffffff;
+        }
+
+        /* Fix: Light mode hero title gradient for readability
+           Use a visible fallback color for browsers that don't clip background to text.
+        */
+        body.light-mode #typing-title {
+            display: inline-block; /* required for some browsers to clip correctly */
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+            background-clip: text; /* standard */
+            -webkit-background-clip: text; /* webkit */
+            -webkit-text-fill-color: transparent; /* show gradient where supported */
+            color: #7c3aed !important; /* fallback if clipping unsupported */
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            padding: 0; /* ensure no background box appears */
+            margin: 0 auto;
+        }
+        body.light-mode #typing-title::after {
+            /* cursor color fallback */
+            -webkit-text-fill-color: #7c3aed;
+            color: #7c3aed;
+        }
+
+        /* Fix: Light mode project and interdisciplinary links */
+        body.light-mode .interactive-tile a,
+        body.light-mode .interactive-tile a:visited {
+            color: #4f46e5 !important;
+            background: none !important;
+            -webkit-text-fill-color: unset !important;
+        }
+        body.light-mode .interactive-tile a:hover,
+        body.light-mode .interactive-tile a:focus {
+            color: #7c3aed !important;
+        }
+
+        /* Fix: Light mode contact email link */
+        body.light-mode #contact a[href^="mailto:"] {
+            color: #4f46e5 !important;
+            background: none !important;
+            -webkit-text-fill-color: unset !important;
+        }
+        body.light-mode #contact a[href^="mailto:"]:hover,
+        body.light-mode #contact a[href^="mailto:"]:focus {
+            color: #7c3aed !important;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== ANIMATION UTILITIES ===== */
+        /* Purposeful animations that support comprehension */
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 4px;
+            border: 2px solid var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.6);
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-180deg) scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(-20px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.97);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes blink {
+            0%, 49% {
+                opacity: 1;
+            }
+            50%, 100% {
+                opacity: 0;
+            }
+        }
+        
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        body {
+            font-family: var(--primary-font);
+            font-size: var(--font-size-base);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 400ms var(--ease-smooth), color 400ms var(--ease-smooth);
+        }
+
+        /* Smooth transitions for all elements when theme changes */
+        html, body,
+        body * {
+            transition: background-color 400ms var(--ease-smooth), 
+                        color 400ms var(--ease-smooth), 
+                        border-color 400ms var(--ease-smooth),
+                        box-shadow 400ms var(--ease-smooth) !important;
+        }
+
+        /* Prefer reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Dark mode toggle (maintained for legacy) */
+        body.dark-mode {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        /* Link styles */
+        a {
+            color: var(--accent-secondary);
+            text-decoration: none;
+            transition: color var(--duration-fast) var(--ease-smooth);
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        a:hover {
+            color: var(--accent-primary);
+        }
+        
+        a:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            a:active {
+                opacity: 0.7;
+            }
+        }
+
+        /* Logo */
+        .logo {
+            display: none; /* Hidden in redesigned layout */
+        }
+
+        /* Navbar - Refined modern navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.4);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-lg) var(--space-xl);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xl);
+            animation: slideDown var(--duration-base) var(--ease-smooth);
+            transition: box-shadow var(--duration-fast) var(--ease-smooth);
+            will-change: box-shadow;
+            transform: translateZ(0);
+        }
+        
+        .navbar:hover {
+            box-shadow: 0 4px 24px rgba(124, 58, 237, 0.15);
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .navbar a {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color var(--duration-fast) var(--ease-smooth);
+            position: relative;
+        }
+        
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width var(--duration-fast) var(--ease-smooth), left var(--duration-fast) var(--ease-smooth);
+        }
+        
+        .navbar a:hover,
+        .navbar a:focus {
+            color: var(--text-primary);
+        }
+        
+        .navbar a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Typography hierarchy */
+        h1, h2, h3 {
+            font-family: var(--heading-font);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        
+        h3 {
+            font-size: clamp(1.25rem, 4vw, 1.75rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        
+        p {
+            font-size: var(--font-size-base);
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        b {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Hero Section - Calm, intentional entrance */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: var(--space-4xl) var(--space-xl);
+            margin-top: 60px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(59, 130, 246, 0.05) 40%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite alternate;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+        
+        .hero h1 {
+            animation: bounceIn 1s var(--ease-smooth);
+            margin-bottom: var(--space-2xl);
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+        
+
+        
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: left;
+            color: var(--text-secondary);
+            animation: slideUp var(--duration-base) var(--ease-smooth) 200ms both;
+            font-size: var(--font-size-lg);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding: var(--space-2xl) var(--space-lg);
+                margin-top: 70px;
+            }
+
+            .hero::before {
+                width: 300px;
+                height: 300px;
+                opacity: 0.5;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.75rem, 6vw, 2.5rem) !important;
+                margin-bottom: var(--space-xl);
+            }
+
+            .hero p {
+                font-size: var(--font-size-base);
+                line-height: 1.7;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: var(--space-xl) var(--space-md);
+                margin-top: 65px;
+            }
+
+            .hero::before {
+                width: 200px;
+                height: 200px;
+                opacity: 0.3;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.5rem, 5vw, 2rem) !important;
+                margin-bottom: var(--space-lg);
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+        }
+
+        /* Section styles - Calm panels with generous spacing */
+        section {
+            padding: var(--space-4xl) var(--space-xl);
+            text-align: center;
+            margin: 0 auto;
+            max-width: var(--container-width);
+        }
+        
+        section h2 {
+            margin-bottom: var(--space-3xl);
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideUp var(--duration-base) var(--ease-smooth);
+            position: relative;
+            display: inline-block;
+        }
+        
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+        }
+        
+        section h2:hover {
+            text-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: var(--space-2xl) var(--space-lg);
+            }
+
+            section h2 {
+                margin-bottom: var(--space-2xl);
+                font-size: clamp(1.5rem, 4vw, 2rem) !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: var(--space-xl) var(--space-md);
+            }
+
+            section h2 {
+                margin-bottom: var(--space-lg);
+                font-size: clamp(1.25rem, 3.5vw, 1.5rem) !important;
+            }
+
+            section h2::after {
+                width: 40px;
+                height: 2px;
+            }
+        }
+
+        /* Interactive Tiles - Minimal cards with subtle interactions */
+        .interactive-tiles {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-3xl);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        
+        .interactive-tile {
+            width: 100%;
+            padding: var(--space-2xl);
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all var(--duration-fast) var(--ease-smooth);
+            animation: slideUp var(--duration-base) var(--ease-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-tile::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(124, 58, 237, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+        
+        .interactive-tile:hover::before {
+            left: 100%;
+        }
+        
+        .interactive-tile:hover {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        
+        .interactive-tile h3 {
+            margin-bottom: var(--space-xl);
+            color: var(--text-primary);
+        }
+        
+        .interactive-tile img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform var(--duration-base) var(--ease-smooth), 
+                        opacity var(--duration-fast) var(--ease-smooth),
+                        filter var(--duration-fast) var(--ease-smooth);
+            object-fit: cover;
+            display: block;
+        }
+        
+        .interactive-tile img:hover {
+            transform: scale(1.05);
+            opacity: 0.95;
+            filter: brightness(1.1) contrast(1.05);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .about-list,
+        .skill-list,
+        .project-list {
+            text-align: left;
+            margin: 0 auto;
+            max-width: 680px;
+            padding-left: 1.25rem;
+            list-style: disc;
+        }
+        
+        .about-list li,
+        .skill-list li,
+        .project-list li {
+            margin-bottom: var(--space-sm);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .interactive-tiles {
+                gap: var(--space-2xl);
+            }
+            
+            .interactive-tile {
+                padding: var(--space-xl);
+            }
+
+            .interactive-tile h3 {
+                font-size: clamp(1rem, 3.5vw, 1.25rem) !important;
+                margin-bottom: var(--space-lg);
+            }
+
+            .interactive-tile:hover {
+                transform: translateY(-4px) scale(1.01);
+            }
+
+            .interactive-tile img:hover {
+                transform: scale(1.03) rotate(0.5deg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .interactive-tiles {
+                gap: var(--space-lg);
+            }
+
+            .interactive-tile {
+                padding: var(--space-md);
+                border-radius: 8px;
+            }
+
+            .interactive-tile h3 {
+                font-size: clamp(0.9rem, 3vw, 1rem) !important;
+                margin-bottom: var(--space-md);
+            }
+
+            .interactive-tile:hover {
+                transform: none;
+                border-color: var(--accent-secondary);
+            }
+
+            .interactive-tile img:hover {
+                transform: scale(1.02);
+            }
+        }
+
+        /* Social Media Links */
+        .social-media {
+            margin-top: var(--space-2xl);
+        }
+        
+        .social-media .interactive-tile {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xl);
+            row-gap: var(--space-lg);
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-xl);
+        }
+
+        
+        .social-media a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--hover-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all var(--duration-fast) var(--ease-smooth);
+            position: relative;
+        }
+        
+        .social-media a::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            background: var(--accent-primary);
+            opacity: 0;
+            transition: opacity var(--duration-fast) var(--ease-smooth);
+        }
+        
+        .social-media a:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+            animation: pulse 0.6s ease-in-out;
+        }
+        
+        .social-media a:hover::after {
+            opacity: 0.2;
+        }
+        
+        .social-media img {
+            width: 20px;
+            height: 20px;
+            filter: invert(1);
+        }
+
+        @media (max-width: 768px) {
+            .social-media .interactive-tile {
+                padding: var(--space-lg);
+                gap: var(--space-lg);
+            }
+
+            .social-media a {
+                width: 48px;
+                height: 48px;
+            }
+
+            .social-media a:hover {
+                transform: translateY(-2px) scale(1.05);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .social-media .interactive-tile {
+                padding: var(--space-md);
+                gap: var(--space-md);
+            }
+
+            .social-media a {
+                width: 44px;
+                height: 44px;
+            }
+
+            .social-media a:hover {
+                transform: scale(1.08);
+            }
+
+            .social-media img {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: var(--space-md) var(--space-lg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: var(--space-sm) var(--space-md);
+                height: 56px;
+            }
+
+            .navbar-logo-container {
+                width: 48px;
+                height: 48px;
+            }
+
+            .navbar-logo {
+                width: 36px;
+                height: 36px;
+            }
+
+            .logo-progress-ring {
+                width: 48px;
+                height: 48px;
+            }
+
+            .nav-menu {
+                gap: 1.5rem !important;
+            }
+
+            .nav-menu a {
+                font-size: 12px;
+                padding: var(--space-sm) var(--space-md) !important;
+            }
+
+            .hamburger {
+                width: 36px;
+                height: 36px;
+                padding: 4px;
+            }
+
+            .hamburger span {
+                width: 20px;
+            }
+        }
+        
+        /* Hero title styling */
+        #typing-title {
+            font-family: var(--heading-font);
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            cursor: default;
+            user-select: none;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        #typing-title::after {
+            content: '|';
+            -webkit-text-fill-color: var(--accent-primary);
+            color: var(--accent-primary);
+            animation: blink 1s step-end infinite;
+            margin-left: 4px;
+        }
+        
+        #typing-title.typing-complete::after {
+            animation: none;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div id="scroll-progress-bar"></div>
+<style>
+#scroll-progress-bar {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary), var(--accent-secondary));
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease infinite;
+    z-index: 1000;
+    transition: width 100ms linear;
+    will-change: width;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+}
+</style>
+<script>
+/* Scroll Progress Bar */
+let ticking = false;
+window.addEventListener('scroll', () => {
+    if (!ticking) {
+        requestAnimationFrame(() => {
+            const bar = document.getElementById('scroll-progress-bar');
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            bar.style.width = percent + '%';
+            ticking = false;
+        });
+        ticking = true;
+    }
+});
+</script>
+
+<!-- Loading Screen Logo Animation -->
+<style>
+@keyframes logoSpin {
+    0% {
+        transform: scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.loading-logo-wrapper {
+    animation: logoPulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    #loading-logo-overlay img {
+        width: 100px !important;
+    }
+
+    #loading-logo-overlay > div:last-child {
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #loading-logo-overlay img {
+        width: 80px !important;
+    }
+
+    #loading-logo-overlay > div:last-child {
+        font-size: 11px !important;
+        margin-top: 16px !important;
+    }
+}
+</style>
+
+<div id="loading-logo-overlay"
+     style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:20000;
+            background:var(--bg-primary);display:flex;align-items:center;flex-direction:column;
+            justify-content:center;pointer-events:auto;">
+    <div class="loading-logo-wrapper">
+        <img src="https://i.ibb.co/gyC0wyD/heylogojpg.jpg" alt="Logo" 
+             style="width:140px;height:auto;animation:logoSpin 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);border-radius:50%;box-shadow:0 8px 32px rgba(124, 58, 237, 0.3);">
+    </div>
+    <div style="margin-top:24px;font-size:14px;color:var(--text-secondary);animation:fadeIn 1s ease-in 0.5s both;letter-spacing:2px;text-transform:uppercase;">Loading...</div>
+</div>
+
+<script>
+/* Fade out loading overlay after initial load with elegant animation */
+window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        const overlay = document.getElementById('loading-logo-overlay');
+        if (overlay) {
+            overlay.style.transition = 'opacity 1000ms cubic-bezier(0.4, 0, 0.2, 1), transform 1000ms cubic-bezier(0.4, 0, 0.2, 1)';
+            overlay.style.opacity = '0';
+            overlay.style.transform = 'scale(0.95)';
+            overlay.style.pointerEvents = 'none';
+            setTimeout(() => {
+                if (overlay && overlay.parentNode) {
+                    overlay.remove();
+                }
+                /* Fade in the page content smoothly */
+                document.body.style.opacity = '0';
+                document.body.style.transition = 'opacity 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                setTimeout(() => {
+                    document.body.style.opacity = '1';
+                }, 10);
+            }, 1000);
+        }
+    }, 1500); 
+});
+</script>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="navbar-logo-container">
+        <img src="https://i.ibb.co/gyC0wyD/heylogojpg.jpg" alt="Logo" class="navbar-logo">
+        <svg class="logo-progress-ring" viewBox="0 0 100 100" width="60" height="60">
+            <defs>
+                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+                    <stop offset="25%" style="stop-color:#3b82f6;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#06b6d4;stop-opacity:1" />
+                    <stop offset="75%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <circle class="progress-ring-circle" cx="50" cy="50" r="48" fill="none" stroke-width="2" stroke-dasharray="301.59" stroke-dashoffset="301.59"/>
+        </svg>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="nav-menu" id="nav-menu" role="navigation">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#interdisciplinary">Interdisciplinary</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<style>
+/* Hamburger Menu Styles */
+.navbar-logo-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.navbar-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+}
+
+.logo-progress-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateZ(-90deg);
+    z-index: 1;
+}
+
+.progress-ring-circle {
+    stroke: url(#progressGradient);
+    transition: stroke-dashoffset 100ms linear;
+    filter: drop-shadow(0 0 4px rgba(124, 58, 237, 0.3));
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    margin-right: var(--space-lg);
+    z-index: 1002;
+}
+
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 1px;
+    transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Nav Menu */
+.nav-menu {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.nav-menu a {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color var(--duration-fast) var(--ease-smooth);
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus {
+    color: var(--text-primary);
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+    .navbar {
+        justify-content: flex-start;
+        gap: 0;
+    }
+    
+    .navbar-logo-container {
+        margin-right: var(--space-xl);
+    }
+    
+    .hamburger {
+        display: flex;
+        margin-left: auto;
+    }
+    
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+        padding: var(--space-lg) 0;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+        transition: max-height var(--duration-fast) var(--ease-smooth), 
+                    visibility var(--duration-fast) var(--ease-smooth),
+                    opacity var(--duration-fast) var(--ease-smooth);
+    }
+    
+    .nav-menu.active {
+        max-height: 400px;
+        visibility: visible;
+        opacity: 1;
+    }
+    
+    .nav-menu a {
+        padding: var(--space-md) var(--space-xl);
+        border-bottom: 1px solid var(--border-color);
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-logo-container {
+        margin-right: var(--space-md);
+    }
+
+    .nav-menu {
+        padding: var(--space-md) 0;
+    }
+
+    .nav-menu a {
+        padding: var(--space-sm) var(--space-lg);
+        font-size: 12px;
+    }
+
+    .nav-menu.active {
+        max-height: 350px;
+        visibility: visible;
+        opacity: 1;
+    }
+}
+</style>
+
+<script>
+/* Hamburger Menu Toggle */
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    hamburger.addEventListener('click', function() {
+        const isOpen = navMenu.classList.toggle('active');
+        hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    
+    /* Close menu on link click */
+    navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        });
+    });
+    
+    /* Close menu when clicking outside */
+    document.addEventListener('click', (e) => {
+        if (!document.querySelector('.navbar').contains(e.target)) {
+            navMenu.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
+    });
+});
+</script>
+
+<!-- Dark Mode Toggle Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const darkModeLink = document.getElementById('dark-mode-toggle-link');
+    const body = document.body;
+    
+    /* Initialize theme from localStorage or default to dark */
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    applyTheme(savedTheme);
+    
+    function applyTheme(theme) {
+        if (theme === 'light') {
+            body.classList.add('light-mode');
+            body.classList.remove('dark-mode');
+            darkModeLink.textContent = 'Dark Mode';
+        } else {
+            body.classList.remove('light-mode');
+            body.classList.add('dark-mode');
+            darkModeLink.textContent = 'Light Mode';
+        }
+        localStorage.setItem('theme', theme);
+    }
+    
+    /* Toggle dark/light mode */
+    darkModeLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(newTheme);
+    });
+    
+    /* Keyboard support */
+    darkModeLink.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            darkModeLink.click();
+        }
+    });
+});
+</script>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1 id="typing-title">Sounak Poddar</h1>
+        <p>I am an engineering student pursuing B.Tech in Artificial Intelligence and Machine Learning (2024–2028), with a strong passion for exploring and building within the world of AI.
+
+I have hands-on experience in Python, Java, and C, along with HTML-based web development and technical graphic design. I enjoy designing and developing intelligent systems that combine software engineering with practical AI applications.
+
+<br> <br> I am currently developing SentIQGPT, an advanced agentic AI assistant capable of conversation, memory, file understanding, and multimodal capabilities. It is part of SentIQ AI Laboratories, an ecosystem of specialized AI tools where each product focuses on solving a specific real-world problem. <br> <br> Existing tools in SentIQ AI Laboratories include ResumeIQ and RecruiterIQ, aimed at improving the efficiency of job seekers and recruiters respectively.
+
+<br> <br> Beyond technical development, I have strong public speaking skills, allowing me to communicate ideas clearly and confidently. Active listening, leadership, and continuous self-improvement are qualities I value and actively cultivate. </p>
+    </header>
+    
+    <script>
+    /* Typing Animation for Hero Title */
+    document.addEventListener('DOMContentLoaded', function() {
+        const typingTitle = document.getElementById('typing-title');
+        const text = 'Sounak Poddar';
+        typingTitle.textContent = ''; // clear initial content for typing effect
+        let index = 0;
+        
+        function typeWriter() {
+            if (index < text.length) {
+                typingTitle.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 150); // Adjust speed here (milliseconds per character)
+            } else {
+                // Remove cursor after typing is complete
+                setTimeout(() => {
+                    typingTitle.classList.add('typing-complete');
+                }, 500);
+            }
+        }
+        
+        // Start typing after a short delay
+        setTimeout(typeWriter, 800);
+    });
+    </script>
+
+    <script>
+    /* Animation System - Smooth reveal on scroll & initial load */
+    document.addEventListener('DOMContentLoaded', function() {
+        /* Intersection Observer for scroll-based reveals */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp var(--duration-base) var(--ease-smooth) forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        /* Observe all major sections and fade them in smoothly */
+        document.querySelectorAll('section, .hero').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 1s var(--ease-smooth)';
+            observer.observe(el);
+        });
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('section, .hero').forEach(el => {
+            revealObserver.observe(el);
+        });
+        
+        /* Stagger animations for content within sections */
+        const staggerElements = (container, selector) => {
+            const els = container.querySelectorAll(selector);
+            els.forEach((el, i) => {
+                el.style.animationDelay = `${i * 150}ms`;
+                el.style.animation = 'slideUp var(--duration-base) var(--ease-smooth) forwards';
+            });
+        };
+        
+        /* Apply stagger to tiles */
+        document.querySelectorAll('.interactive-tiles').forEach(tiles => {
+            staggerElements(tiles, '.interactive-tile');
+        });
+        
+        /* Parallax effect for hero section */
+        let heroParallaxTicking = false;
+        const hero = document.querySelector('.hero');
+        
+        window.addEventListener('scroll', () => {
+            if (!heroParallaxTicking) {
+                requestAnimationFrame(() => {
+                    const scrolled = window.scrollY;
+                    if (hero && scrolled < window.innerHeight) {
+                        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                        hero.style.opacity = 1 - (scrolled / window.innerHeight) * 0.5;
+                    }
+                    heroParallaxTicking = false;
+                });
+                heroParallaxTicking = true;
+            }
+        });
+        
+        /* Add floating animation to tiles on scroll */
+        document.querySelectorAll('.interactive-tile').forEach((tile, index) => {
+            tile.style.animationDelay = `${index * 0.1}s`;
+        });
+        
+        /* Circular scroll progress bar around logo */
+        const progressCircle = document.querySelector('.progress-ring-circle');
+        if (progressCircle) {
+            const radius = progressCircle.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+            progressCircle.style.strokeDasharray = circumference;
+            progressCircle.style.strokeDashoffset = circumference;
+            
+            const updateProgress = () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = docHeight > 0 ? scrollTop / docHeight : 0;
+                const offset = circumference - scrollPercent * circumference;
+                progressCircle.style.strokeDashoffset = offset;
+            };
+            
+            window.addEventListener('scroll', updateProgress);
+            updateProgress();
+        }
+        
+        /* Smooth anchor scroll with offset */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && !href.includes('dark-mode-toggle')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offset = 80;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    });;
+    </script>
+
+
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Skills.</h2>
+        <div class="interactive-tiles">
+            <div class="interactive-tile">
+                <h3>Programming</h3>
+                <p><b>Python (Applied, Project-Focused).</b></p>
+                <ul class="skill-list">
+                    <li>Strong knowledge in Python. Developed AI systems, automation, and backend logic.</li>
+                    <li>Developed production grade AI orchestrator SentIQGPT.</li>
+                    <li>Plus, a variety of other AI tools, each dedicated to solve a specific real world problem- SentIQ AI Labs.</li>
+                </ul>
+                <br>
+                <p><b>Java (Object Oriented Programming).</b></p>
+                <ul class="skill-list">
+                    <li>Strong foundation in object-oriented programming.</li>
+                    <li>Experience through academic coursework and structured problem-solving</li>
+                </ul>
+                <br>
+            </div>
+            <div class="interactive-tile">
+                <h3>AI / ML</h3>
+                <ul class="skill-list">
+                    <li> Completed multiple AI/ML courses on IBM SkillsBuild. </li>
+                    <li> Completed AI/ML internships at: IBM SkillsBuild through Edunet Foundation, and Vault of Codes. </li>
+                    <li>Well aware of supervised & unsupervised learning concepts</li>
+                    <li>Familiar with model evaluation basics (bias, variance, overfitting)</li>
+                    <li>Mastered prompt engineering and LLM interaction patterns.</li>
+                    <li>Work with API driven AI integration. </li>
+                    <li>Familiarity with libraries like scikit-learn, TensorFlow, PyTorch, Pandas</li>
+                    
+                </ul>
+            </div>
+            <div class="interactive-tile">
+                <h3>Web / Systems</h3>
+                <ul class="skill-list">
+                    <li>HTML (Applied for structured web interfaces and documentation)</li>
+                    <li>CSS (Styling and responsive design)</li>
+                </ul>
+            </div>
+            <div class="interactive-tile">
+                <h3>Tools</h3>
+                <ul class="skill-list">
+                    <li>Github</li>
+                    <li>VS Code (Primary code editor)</li>
+                    <li>Canva (Graphic design tool)</li>
+                    <li> Render (for backend hosting)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+     <!-- Projects Section -->
+    <section id="projects">
+        <h2>Projects.</h2>
+        <div class="projects">
+            <div class="interactive-tile">
+                 <h3><a href="https://sentiqgpt.sentiqlabs.com/" target="_blank" rel="noopener noreferrer">Click to visit SentIQGPT- an advanced agentic AI assistant capable of conversation, file analysis, memory, and image generation. </a></h3>
+                <ul class="project-list">
+                    <li>Focus: AI orchestration, LLM usage, Tool routing, Streaming architectures, prompt engineering, system design, applied NLP.</li>
+                    <li>Tech: Python, REST APIs, HTML+CSS+JavaScript</li>
+                    <li>Status: Actively evolving with ongoing feature development.</li> <br>
+                </ul>
+                 <img src="https://i.ibb.co/nsRD4K6z/Screenshot-2026-03-15-113205.png" class="zoomable-img" onclick="zoomImage(this)" alt="SentIQ AI Laboratories homepage showcasing various AI tools and applications." loading="lazy">
+            </div>
+        </div>
+    <br>
+    <br>
+       
+        <div class="projects">
+            <div class="interactive-tile">
+                 <h3><a href="http://sentiqlabs.com/" target="_blank" rel="noopener noreferrer">Click to visit SentIQ AI Laboratories. An ecosystem of various AI tools each designed to solve a real world problem.   </a></h3>
+                <ul class="project-list">
+                    <li>Focus: AI orchestration, LLM usage, system design, applied NLP.</li>
+                    <li>Tech: Python, APIs, HTML, MongoDB.</li>
+                    <li>Status: Active development.</li> <br>
+                </ul>
+                 <img src="https://i.ibb.co/2YYDH2Yf/sentiq.png" class="zoomable-img" onclick="zoomImage(this)" alt="SentIQ AI Laboratories homepage showcasing various AI tools and applications." loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Interdisciplinary Section -->
+    <section id="interdisciplinary">
+        <h2>Interdisciplinary Interests.</h2>
+        <p>Interests that strengthen my understandings on AI alignment, user understanding, decision systems, and technical communication.</p> <br>
+        <div class="interactive-tiles">
+            <div class="interactive-tile">
+                <h3>Reading for understanding decision models and user empathy.</h3>
+                <img src="https://assets.asaxiy.uz/product/items/desktop/b238aa416757ab4aa072a7236b997d162023090821193480083547RpfMLNT.jpg" alt="Dale Carnegie's book on 'How To Win Friends & Influence People'" class="zoomable-img" onclick="zoomImage(this)" loading="lazy">
+            </div>
+            <div class="interactive-tile">
+                <h3><a href="https://www.wattpad.com/story/396303130-the-man-who-remembered-his-future" target="_blank" rel="noopener noreferrer">Writing for clarity and structured communication.</a></h3>
+                <img src="https://i.ibb.co/tMzm6QYS/image.png" alt="Wattpad story" class="zoomable-img" onclick="zoomImage(this)" loading="lazy">
+            </div>
+            <div class="interactive-tile">
+                <h3>Graphics design for clean interfaces.</h3>
+                <img src="https://i.ibb.co/c8SPnTv/graphics.jpg" alt="Graphic Design Image" class="zoomable-img" onclick="zoomImage(this)" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Image Zoom Modal */
+        .zoom-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn var(--duration-fast) var(--ease-smooth);
+        }
+        
+        .zoom-overlay img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 16px 64px rgba(124, 58, 237, 0.3);
+            animation: bounceIn 0.5s var(--ease-smooth);
+            cursor: pointer;
+            transition: transform var(--duration-fast) var(--ease-smooth);
+        }
+        
+        .zoom-overlay img:hover {
+            transform: scale(1.02);
+        }
+    </style>
+    
+    <script>
+    /* Image Zoom Functionality */
+    function zoomImage(img) {
+        if (document.querySelector('.zoom-overlay')) return;
+        
+        const overlay = document.createElement('div');
+        overlay.className = 'zoom-overlay';
+        
+        const zoomedImg = document.createElement('img');
+        zoomedImg.src = img.src;
+        zoomedImg.alt = img.alt;
+        
+        overlay.appendChild(zoomedImg);
+        overlay.addEventListener('click', () => overlay.remove());
+        zoomedImg.addEventListener('click', (e) => e.stopPropagation());
+        
+        document.body.appendChild(overlay);
+    }
+    </script>
+
+    
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Me.</h2>
+        <p>Email: <a href="mailto:contact@sounakpoddar.com">contact@sounakpoddar.com</a></p>
+        
+        <div class="social-media">
+            <div class="interactive-tile">
+                <a href="https://www.linkedin.com/in/sounak-poddar-591870334" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <img src="https://img.freepik.com/premium-vector/linkedin-app-round-icon-worlds-largest-professional-network-social-networking-jobs-careers_277909-817.jpg" alt="LinkedIn Profile" loading="lazy">
+                </a>
+               
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
