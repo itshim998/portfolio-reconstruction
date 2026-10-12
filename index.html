@@ -580,6 +580,215 @@
     .system-row strong { color: var(--accent-strong); font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
     .system-row span { color: var(--soft); font-size: clamp(0.9rem, 1.2vw, 1.05rem); }
 
+    /* ===== PROJECT CAROUSEL ===== */
+
+    .media-stage .system-layer {
+      z-index: 5;
+    }
+
+    .carousel {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+      overscroll-behavior-x: contain;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+
+    .carousel:focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 4px;
+    }
+
+    .carousel.is-dragging {
+      cursor: grabbing;
+    }
+
+    .carousel.is-dragging .media-button {
+      cursor: grabbing;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      will-change: transform;
+      transform: translate3d(var(--x, 0px), 0, 0);
+      transition: transform 700ms var(--ease);
+    }
+
+    .carousel.is-dragging .carousel-track {
+      transition: none;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      height: 100%;
+      opacity: calc(1 - var(--dist, 1) * 0.45);
+      transform: scale(calc(1 - var(--dist, 1) * 0.04));
+      transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    }
+
+    .carousel.is-dragging .carousel-slide {
+      transition: none;
+    }
+
+    .carousel-slide .media-button {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      transform: translate3d(calc(var(--p, 0) * -9%), 0, 0);
+      transition: transform 700ms var(--ease);
+    }
+
+    .carousel.is-dragging .carousel-slide .media-button {
+      transition: none;
+    }
+
+    .carousel-slide.is-empty {
+      display: none;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity var(--motion-short) ease, visibility var(--motion-short) ease;
+    }
+
+    .carousel-controls[hidden] {
+      display: none;
+    }
+
+    .carousel-controls > * {
+      pointer-events: auto;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--bg-soft) 60%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0;
+      transition:
+        opacity var(--motion-short) var(--ease),
+        transform var(--motion-short) var(--ease),
+        background var(--fast) ease,
+        border-color var(--fast) ease,
+        color var(--fast) ease;
+    }
+
+    .carousel-arrow[data-dir="-1"] {
+      left: 12px;
+      transform: translateY(-50%) translateX(-6px);
+    }
+
+    .carousel-arrow[data-dir="1"] {
+      right: 12px;
+      transform: translateY(-50%) translateX(6px);
+    }
+
+    .media-stage:hover .carousel-arrow,
+    .media-stage:focus-within .carousel-arrow {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    @media (hover: none) {
+      .carousel-arrow {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+      }
+    }
+
+    .carousel-arrow:hover:not([aria-disabled="true"]):not(:disabled) {
+      background: var(--surface-strong);
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+
+    .carousel-arrow[aria-disabled="true"],
+    .carousel-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .media-stage:hover .carousel-arrow[aria-disabled="true"],
+    .media-stage:focus-within .carousel-arrow[aria-disabled="true"] {
+      opacity: 0.35;
+    }
+
+    .carousel-counter {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      user-select: none;
+      line-height: 1;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border-radius: 999px;
+      border: 0;
+      background: var(--muted);
+      opacity: 0.6;
+      cursor: pointer;
+      transition:
+        width 400ms var(--ease),
+        background 400ms var(--ease),
+        opacity 400ms var(--ease);
+    }
+
+    .carousel-dot:hover {
+      opacity: 1;
+      background: var(--text);
+    }
+
+    .carousel-dot[aria-current="true"] {
+      width: 22px;
+      background: var(--accent);
+      opacity: 1;
+    }
+
+    .project-media[data-mode="system"] .carousel-controls {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .capability-stage {
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(270px, 3fr);
@@ -1925,6 +2134,22 @@
       }
       .hero-rule { transform: scaleX(1) !important; }
       .system-row { opacity: 1; transform: none; }
+      .carousel-track,
+      .carousel-slide,
+      .carousel-slide .media-button,
+      .carousel-arrow,
+      .carousel-dot,
+      .carousel-controls {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+      }
+      .carousel-slide {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .carousel-slide .media-button {
+        transform: none !important;
+      }
     }
   </style>
 
@@ -2076,12 +2301,30 @@
             </div>
 
             <div class="media-stage">
-              <button class="media-button" type="button" aria-label="Open StudentOS project image" data-dialog-image="https://i.ibb.co/jkB9vQLr/Screenshot-2026-07-14-182748.png" data-dialog-title="StudentOS academic workspace interface">
-                <img src="https://i.ibb.co/jkB9vQLr/Screenshot-2026-07-14-182748.png" alt="StudentOS academic workspace interface" width="1912" height="874" loading="lazy" decoding="async">
-              </button>
+              <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="StudentOS screenshots" tabindex="0">
+                <div class="carousel-track">
+                  <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                    <button class="media-button" type="button" aria-label="Open StudentOS screenshot 1 in full view" data-dialog-image="https://i.ibb.co/jkB9vQLr/Screenshot-2026-07-14-182748.png" data-dialog-title="StudentOS academic workspace interface">
+                      <img src="https://i.ibb.co/jkB9vQLr/Screenshot-2026-07-14-182748.png" alt="StudentOS academic workspace interface" width="1912" height="874" draggable="false" loading="lazy" decoding="async">
+                    </button>
+                  </div>
+                  <div class="carousel-slide is-empty" aria-hidden="true">
+                    <!-- PLACEHOLDER: to use this slot, remove class "is-empty" and aria-hidden, then add the same <button class="media-button" data-dialog-image="URL" data-dialog-title="..."><img src="URL" alt="..." draggable="false" loading="lazy" decoding="async"></button> as slide 1 -->
+                  </div>
+                  <div class="carousel-slide is-empty" aria-hidden="true">
+                    <!-- PLACEHOLDER: to use this slot, remove class "is-empty" and aria-hidden, then add the same <button class="media-button" data-dialog-image="URL" data-dialog-title="..."><img src="URL" alt="..." draggable="false" loading="lazy" decoding="async"></button> as slide 1 -->
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-controls">
+                <button class="carousel-arrow" data-dir="-1" type="button" aria-label="Previous image">←</button>
+                <button class="carousel-arrow" data-dir="1" type="button" aria-label="Next image">→</button>
+                <span class="carousel-counter" aria-hidden="true">01 / 03</span>
+                <div class="carousel-dots"></div>
+              </div>
+              <p class="carousel-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 
-
-               <div class="system-layer" aria-hidden="true">
+              <div class="system-layer" aria-hidden="true">
                 <div class="system-row"><strong>Today</strong><span>Breaks the student's overall academic state down into a clear set of TO-DO list for the day.</span></div>
                 <div class="system-row"><strong>Academic Context</strong><span>Connects and combines materials, syllabi, assignments, and schedules in one place.</span></div>
                 <div class="system-row"><strong>Planning</strong><span>AI-driven roadmap based on student's academic context, that adapts with their performance.</span></div>
@@ -2132,9 +2375,28 @@
             </div>
 
             <div class="media-stage">
-              <button class="media-button" type="button" aria-label="Open SentIQ Chat project image" data-dialog-image="https://i.ibb.co/nsRD4K6z/Screenshot-2026-03-15-113205.png" data-dialog-title="Earlier SentIQGPT interface, predecessor to SentIQ Chat">
-                <img src="https://i.ibb.co/nsRD4K6z/Screenshot-2026-03-15-113205.png" alt="Earlier SentIQGPT interface, predecessor to SentIQ Chat" width="1912" height="874" loading="lazy" decoding="async">
-              </button>
+              <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="SentIQ Chat screenshots" tabindex="0">
+                <div class="carousel-track">
+                  <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                    <button class="media-button" type="button" aria-label="Open SentIQ Chat screenshot 1 in full view" data-dialog-image="https://i.ibb.co/nsRD4K6z/Screenshot-2026-03-15-113205.png" data-dialog-title="Earlier SentIQGPT interface, predecessor to SentIQ Chat">
+                      <img src="https://i.ibb.co/nsRD4K6z/Screenshot-2026-03-15-113205.png" alt="Earlier SentIQGPT interface, predecessor to SentIQ Chat" width="1912" height="874" draggable="false" loading="lazy" decoding="async">
+                    </button>
+                  </div>
+                  <div class="carousel-slide is-empty" aria-hidden="true">
+                    <!-- PLACEHOLDER: to use this slot, remove class "is-empty" and aria-hidden, then add the same <button class="media-button" data-dialog-image="URL" data-dialog-title="..."><img src="URL" alt="..." draggable="false" loading="lazy" decoding="async"></button> as slide 1 -->
+                  </div>
+                  <div class="carousel-slide is-empty" aria-hidden="true">
+                    <!-- PLACEHOLDER: to use this slot, remove class "is-empty" and aria-hidden, then add the same <button class="media-button" data-dialog-image="URL" data-dialog-title="..."><img src="URL" alt="..." draggable="false" loading="lazy" decoding="async"></button> as slide 1 -->
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-controls">
+                <button class="carousel-arrow" data-dir="-1" type="button" aria-label="Previous image">←</button>
+                <button class="carousel-arrow" data-dir="1" type="button" aria-label="Next image">→</button>
+                <span class="carousel-counter" aria-hidden="true">01 / 03</span>
+                <div class="carousel-dots"></div>
+              </div>
+              <p class="carousel-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 
               <div class="system-layer" aria-hidden="true">
                 <div class="system-row"><strong>Conversation</strong><span>The central interface for interacting with the assistant.</span></div>
@@ -2180,16 +2442,39 @@
           <div class="project-media" data-mode="product">
             <div class="lens-toolbar">
               
-              <div class="lens-toggle" role="group" aria-label="SentIQ AI Laboratories view">
+              <div class="lens-toggle" role="group" aria-label="FieldLine view">
                 <button type="button" aria-pressed="true" data-lens-mode="product">Product</button>
                 <button type="button" aria-pressed="false" data-lens-mode="system">System</button>
               </div>
             </div>
 
             <div class="media-stage">
-              <button class="media-button" type="button" aria-label="Open SentIQ AI Laboratories project image" data-dialog-image="https://i.ibb.co/2YYDH2Yf/sentiq.png" data-dialog-title="SentIQ AI Laboratories interface">
-                <img src="https://i.ibb.co/2YYDH2Yf/sentiq.png" alt="SentIQ AI Laboratories homepage" width="640" height="292" loading="lazy" decoding="async">
-              </button>
+              <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="FieldLine screenshots" tabindex="0">
+                <div class="carousel-track">
+                  <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                    <button class="media-button" type="button" aria-label="Open FieldLine screenshot 1 in full view" data-dialog-image="https://i.ibb.co/CKyJjqjk/Screenshot-2026-10-11-185504.png" data-dialog-title="FieldLine: field operations task dashboard and safety briefing board">
+                      <img src="https://i.ibb.co/CKyJjqjk/Screenshot-2026-10-11-185504.png" alt="FieldLine: field operations task dashboard and safety briefing board" width="1897" height="872" draggable="false" loading="lazy" decoding="async">
+                    </button>
+                  </div>
+                  <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                    <button class="media-button" type="button" aria-label="Open FieldLine screenshot 2 in full view" data-dialog-image="https://i.ibb.co/27zhVNC9/Screenshot-2026-10-11-184535.png" data-dialog-title="FieldLine: refinery expansion project overview and admin control room">
+                      <img src="https://i.ibb.co/27zhVNC9/Screenshot-2026-10-11-184535.png" alt="FieldLine: refinery expansion project overview and admin control room" width="1901" height="868" draggable="false" loading="lazy" decoding="async">
+                    </button>
+                  </div>
+                  <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                    <button class="media-button" type="button" aria-label="Open FieldLine screenshot 3 in full view" data-dialog-image="https://i.ibb.co/FkNm4g4z/Screenshot-2026-10-11-185804.png" data-dialog-title="FieldLine: activity delay tracking and schedule variance table">
+                      <img src="https://i.ibb.co/FkNm4g4z/Screenshot-2026-10-11-185804.png" alt="FieldLine: activity delay tracking and schedule variance table" width="1892" height="843" draggable="false" loading="lazy" decoding="async">
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-controls">
+                <button class="carousel-arrow" data-dir="-1" type="button" aria-label="Previous image">←</button>
+                <button class="carousel-arrow" data-dir="1" type="button" aria-label="Next image">→</button>
+                <span class="carousel-counter" aria-hidden="true">01 / 03</span>
+                <div class="carousel-dots"></div>
+              </div>
+              <p class="carousel-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 
               <div class="system-layer" aria-hidden="true">
                 <div class="system-row"><strong>Specialisation</strong><span>Built for infrastructure projects that need reliable progress tracking and early identification of delays.</span></div>
@@ -2411,7 +2696,8 @@
       const dialogPrevious = document.getElementById('dialog-previous');
       const dialogNext = document.getElementById('dialog-next');
       const dialogCounter = document.getElementById('dialog-counter');
-      const galleryButtons = [...document.querySelectorAll('[data-dialog-image]')];
+      let galleryButtons = [...document.querySelectorAll('[data-dialog-image]')];
+      let activeLightboxCarousel = null;
 
       let lastScrollY = window.scrollY;
       let galleryIndex = 0;
@@ -2751,6 +3037,443 @@
         }
       });
 
+      /* ===== PROJECT CAROUSEL ===== */
+      const CAROUSEL_WHEEL = 'vertical-capture';
+
+      document.querySelectorAll('[data-carousel]').forEach(carouselEl => {
+        const projectMedia = carouselEl.closest('.project-media');
+        const stage = carouselEl.closest('.media-stage');
+        const track = carouselEl.querySelector('.carousel-track');
+        const controls = stage ? stage.querySelector('.carousel-controls') : null;
+        const counter = controls ? controls.querySelector('.carousel-counter') : null;
+        const dotsContainer = controls ? controls.querySelector('.carousel-dots') : null;
+        const prevArrow = controls ? controls.querySelector('.carousel-arrow[data-dir="-1"]') : null;
+        const nextArrow = controls ? controls.querySelector('.carousel-arrow[data-dir="1"]') : null;
+        const liveRegion = stage ? stage.querySelector('.carousel-live') : null;
+
+        const allSlideEls = [...carouselEl.querySelectorAll('.carousel-slide')];
+        const realSlides = allSlideEls.filter(slide => {
+          if (slide.classList.contains('is-empty')) return false;
+          const img = slide.querySelector('img');
+          return img && img.getAttribute('src') && img.getAttribute('src').trim() !== '';
+        });
+
+        let currentIndex = 0;
+        let width = carouselEl.getBoundingClientRect().width || 0;
+        let isHovered = false;
+
+        const isMultiSlide = realSlides.length >= 2;
+
+        if (!isMultiSlide) {
+          if (controls) controls.hidden = true;
+          carouselEl.style.cursor = 'default';
+        }
+
+        const goTo = (i, { instant = false } = {}) => {
+          if (realSlides.length === 0) return;
+          const nextIndex = Math.max(0, Math.min(i, realSlides.length - 1));
+          currentIndex = nextIndex;
+
+          const shouldSnap = instant || reducedMotion.matches;
+          if (shouldSnap) {
+            track.style.transition = 'none';
+            realSlides.forEach(slide => {
+              slide.style.transition = 'none';
+              const btn = slide.querySelector('.media-button');
+              if (btn) btn.style.transition = 'none';
+            });
+          }
+
+          const targetX = -currentIndex * width;
+          track.style.setProperty('--x', `${targetX}px`);
+
+          realSlides.forEach((slide, k) => {
+            const isActive = (k === currentIndex);
+            slide.classList.toggle('is-active', isActive);
+            const p = k - currentIndex;
+            slide.style.setProperty('--p', p);
+            slide.style.setProperty('--dist', Math.min(1, Math.abs(p)));
+            if (isActive) {
+              slide.removeAttribute('inert');
+            } else {
+              slide.setAttribute('inert', '');
+            }
+          });
+
+          if (counter) {
+            const curStr = String(currentIndex + 1).padStart(2, '0');
+            const totStr = String(realSlides.length).padStart(2, '0');
+            counter.textContent = `${curStr} / ${totStr}`;
+          }
+
+          if (dotsContainer) {
+            const dots = dotsContainer.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, k) => {
+              dot.setAttribute('aria-current', k === currentIndex ? 'true' : 'false');
+            });
+          }
+
+          if (prevArrow) {
+            const isFirst = currentIndex === 0;
+            prevArrow.setAttribute('aria-disabled', String(isFirst));
+            prevArrow.disabled = isFirst;
+          }
+          if (nextArrow) {
+            const isLast = currentIndex === realSlides.length - 1;
+            nextArrow.setAttribute('aria-disabled', String(isLast));
+            nextArrow.disabled = isLast;
+          }
+
+          if (liveRegion) {
+            liveRegion.textContent = `Image ${currentIndex + 1} of ${realSlides.length}`;
+          }
+
+          if (shouldSnap) {
+            void track.offsetWidth;
+            requestAnimationFrame(() => {
+              track.style.transition = '';
+              realSlides.forEach(slide => {
+                slide.style.transition = '';
+                const btn = slide.querySelector('.media-button');
+                if (btn) btn.style.transition = '';
+              });
+            });
+          }
+        };
+
+        const carouselApi = {
+          goTo,
+          getIndex: () => currentIndex,
+          getRealSlides: () => realSlides
+        };
+
+        // Initialize dots
+        if (dotsContainer) {
+          dotsContainer.innerHTML = '';
+          realSlides.forEach((slide, k) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'carousel-dot';
+            dot.setAttribute('aria-label', `Go to image ${k + 1}`);
+            dot.setAttribute('aria-current', k === 0 ? 'true' : 'false');
+            dot.addEventListener('click', () => goTo(k));
+            dotsContainer.appendChild(dot);
+          });
+        }
+
+        // Initialize arrow buttons
+        prevArrow?.addEventListener('click', () => goTo(currentIndex - 1));
+        nextArrow?.addEventListener('click', () => goTo(currentIndex + 1));
+
+        // Lightbox trigger binding for this project
+        realSlides.forEach((slide, slideIndex) => {
+          const mediaBtn = slide.querySelector('.media-button[data-dialog-image]');
+          if (!mediaBtn) return;
+          mediaBtn.dataset.dialogBound = 'true';
+          mediaBtn.addEventListener('click', () => {
+            galleryButtons = realSlides
+              .map(s => s.querySelector('.media-button[data-dialog-image]'))
+              .filter(Boolean);
+            activeLightboxCarousel = carouselApi;
+            openDialog(slideIndex);
+          });
+        });
+
+        // ResizeObserver
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(entries => {
+            for (const entry of entries) {
+              const newWidth = entry.contentRect.width;
+              if (newWidth > 0 && Math.abs(newWidth - width) > 0.5) {
+                width = newWidth;
+                goTo(currentIndex, { instant: true });
+              }
+            }
+          });
+          ro.observe(carouselEl);
+        }
+
+        // Preload non-first slides when carousel nears viewport
+        if ('IntersectionObserver' in window) {
+          const preloadObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              realSlides.slice(1).forEach(slide => {
+                const img = slide.querySelector('img');
+                if (img) {
+                  img.loading = 'eager';
+                  if (typeof img.decode === 'function') {
+                    img.decode().catch(() => {});
+                  }
+                }
+              });
+              observer.unobserve(entry.target);
+            });
+          }, { rootMargin: '200px' });
+          preloadObserver.observe(carouselEl);
+        }
+
+        // Drag tracking (only if multiple real slides)
+        if (isMultiSlide) {
+          let pointerActive = false;
+          let pointerId = null;
+          let startX = 0;
+          let startY = 0;
+          let startTrackX = 0;
+          let hasMovedPastThreshold = false;
+          let dragHistory = [];
+
+          carouselEl.addEventListener('dragstart', event => event.preventDefault());
+
+          carouselEl.addEventListener('pointerdown', event => {
+            if (projectMedia?.dataset.mode === 'system') return;
+            if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+            pointerActive = true;
+            pointerId = event.pointerId;
+            startX = event.clientX;
+            startY = event.clientY;
+            startTrackX = -currentIndex * width;
+            hasMovedPastThreshold = false;
+            dragHistory = [{ x: event.clientX, t: performance.now() }];
+          });
+
+          carouselEl.addEventListener('pointermove', event => {
+            if (!pointerActive || event.pointerId !== pointerId) return;
+
+            const dx = event.clientX - startX;
+            const dy = event.clientY - startY;
+
+            if (!hasMovedPastThreshold) {
+              if (event.pointerType === 'touch') {
+                if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) >= 6) {
+                  pointerActive = false;
+                  return;
+                }
+              }
+              if (Math.abs(dx) >= 6) {
+                hasMovedPastThreshold = true;
+                carouselEl.classList.add('is-dragging');
+                try {
+                  carouselEl.setPointerCapture(event.pointerId);
+                } catch (_) {}
+              }
+            }
+
+            if (hasMovedPastThreshold) {
+              const now = performance.now();
+              dragHistory.push({ x: event.clientX, t: now });
+              while (dragHistory.length > 1 && now - dragHistory[0].t > 100) {
+                dragHistory.shift();
+              }
+
+              const rawPos = startTrackX + dx;
+              const maxPos = 0;
+              const minPos = -(realSlides.length - 1) * width;
+              let effectiveX = rawPos;
+
+              if (rawPos > maxPos) {
+                effectiveX = maxPos + (rawPos - maxPos) * 0.35;
+              } else if (rawPos < minPos) {
+                effectiveX = minPos + (rawPos - minPos) * 0.35;
+              }
+
+              track.style.setProperty('--x', `${effectiveX}px`);
+
+              realSlides.forEach((slide, k) => {
+                const slideCenterOffset = effectiveX + k * width;
+                const p = -slideCenterOffset / width;
+                slide.style.setProperty('--p', p);
+                slide.style.setProperty('--dist', Math.min(1, Math.abs(p)));
+              });
+            }
+          });
+
+          const handlePointerEnd = event => {
+            if (!pointerActive || event.pointerId !== pointerId) return;
+            pointerActive = false;
+
+            try {
+              carouselEl.releasePointerCapture(event.pointerId);
+            } catch (_) {}
+
+            carouselEl.classList.remove('is-dragging');
+
+            if (hasMovedPastThreshold) {
+              const preventClick = e => {
+                e.stopPropagation();
+                e.preventDefault();
+              };
+              carouselEl.addEventListener('click', preventClick, { capture: true, once: true });
+              setTimeout(() => {
+                carouselEl.removeEventListener('click', preventClick, { capture: true });
+              }, 400);
+
+              const now = performance.now();
+              const oldest = dragHistory[0] || { x: event.clientX, t: now };
+              const dt = now - oldest.t;
+              const vx = dt > 0 ? (event.clientX - oldest.x) / dt : 0;
+              const dx = event.clientX - startX;
+
+              let target = currentIndex;
+              if (Math.abs(vx) > 0.35) {
+                target = vx > 0 ? currentIndex - 1 : currentIndex + 1;
+              } else {
+                if (Math.abs(dx) >= width * 0.18) {
+                  target = dx > 0 ? currentIndex - 1 : currentIndex + 1;
+                } else {
+                  target = currentIndex;
+                }
+              }
+              goTo(target);
+            } else {
+              goTo(currentIndex);
+            }
+          };
+
+          carouselEl.addEventListener('pointerup', handlePointerEnd);
+          carouselEl.addEventListener('pointercancel', event => {
+            if (!pointerActive || event.pointerId !== pointerId) return;
+            pointerActive = false;
+            try { carouselEl.releasePointerCapture(event.pointerId); } catch (_) {}
+            carouselEl.classList.remove('is-dragging');
+            goTo(currentIndex);
+          });
+        }
+
+        // Wheel gesture handling
+        if (isMultiSlide) {
+          let wheelLocked = false;
+          let isTransitioning = false;
+          let wheelIdleTimer = null;
+          let wheelTransitionTimer = null;
+
+          carouselEl.addEventListener('wheel', event => {
+            if (projectMedia?.dataset.mode === 'system') return;
+
+            let dx = event.deltaX;
+            let dy = event.deltaY;
+            if (event.deltaMode === 1) {
+              dx *= 24;
+              dy *= 24;
+            } else if (event.deltaMode === 2) {
+              dx *= 600;
+              dy *= 600;
+            }
+
+            const isHorizontal = Math.abs(dx) > Math.abs(dy) || event.shiftKey;
+            if (event.shiftKey && Math.abs(dx) === 0 && Math.abs(dy) !== 0) {
+              dx = dy;
+              dy = 0;
+            }
+
+            clearTimeout(wheelIdleTimer);
+            wheelIdleTimer = setTimeout(() => {
+              if (!isTransitioning) {
+                wheelLocked = false;
+              }
+            }, 120);
+
+            if (wheelLocked) {
+              if (isHorizontal) {
+                event.preventDefault();
+              } else if (CAROUSEL_WHEEL === 'vertical-capture') {
+                const dir = dy > 0 ? 1 : -1;
+                const atBoundary = (dir === 1 && currentIndex >= realSlides.length - 1) ||
+                                   (dir === -1 && currentIndex <= 0);
+                if (!atBoundary) {
+                  event.preventDefault();
+                }
+              }
+              return;
+            }
+
+            if (Math.hypot(dx, dy) < 4) return;
+
+            if (isHorizontal) {
+              const dir = dx > 0 ? 1 : -1;
+              event.preventDefault();
+              const target = currentIndex + dir;
+              if (target >= 0 && target < realSlides.length) {
+                wheelLocked = true;
+                isTransitioning = true;
+                clearTimeout(wheelTransitionTimer);
+                wheelTransitionTimer = setTimeout(() => {
+                  isTransitioning = false;
+                  if (!wheelIdleTimer) {
+                    wheelLocked = false;
+                  }
+                }, reducedMotion.matches ? 10 : 700);
+                goTo(target);
+              }
+            } else {
+              if (CAROUSEL_WHEEL === 'vertical-capture') {
+                const dir = dy > 0 ? 1 : -1;
+                const atBoundary = (dir === 1 && currentIndex >= realSlides.length - 1) ||
+                                   (dir === -1 && currentIndex <= 0);
+                if (atBoundary) {
+                  return;
+                }
+
+                event.preventDefault();
+                wheelLocked = true;
+                isTransitioning = true;
+                clearTimeout(wheelTransitionTimer);
+                wheelTransitionTimer = setTimeout(() => {
+                  isTransitioning = false;
+                  if (!wheelIdleTimer) {
+                    wheelLocked = false;
+                  }
+                }, reducedMotion.matches ? 10 : 700);
+                goTo(currentIndex + dir);
+              }
+            }
+          }, { passive: false });
+        }
+
+        // Keyboard navigation
+        if (stage) {
+          stage.addEventListener('pointerenter', () => { isHovered = true; });
+          stage.addEventListener('pointerleave', () => { isHovered = false; });
+        }
+
+        window.addEventListener('keydown', event => {
+          if (projectMedia?.dataset.mode === 'system') return;
+          if (!isMultiSlide) return;
+
+          const activeEl = document.activeElement;
+          if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable)) return;
+
+          const focusInside = carouselEl.contains(activeEl) || (controls && controls.contains(activeEl));
+          if (!focusInside && !isHovered) return;
+
+          if (event.key === 'ArrowLeft') {
+            if (currentIndex > 0) {
+              event.preventDefault();
+              goTo(currentIndex - 1);
+            }
+          } else if (event.key === 'ArrowRight') {
+            if (currentIndex < realSlides.length - 1) {
+              event.preventDefault();
+              goTo(currentIndex + 1);
+            }
+          } else if (focusInside && event.key === 'Home') {
+            if (currentIndex !== 0) {
+              event.preventDefault();
+              goTo(0);
+            }
+          } else if (focusInside && event.key === 'End') {
+            if (currentIndex !== realSlides.length - 1) {
+              event.preventDefault();
+              goTo(realSlides.length - 1);
+            }
+          }
+        });
+
+        // Initialize state at index 0
+        goTo(0, { instant: true });
+      });
+
       const capabilityItems = [...document.querySelectorAll('.capability-item')];
       const evidencePanel = document.querySelector('.evidence-panel');
       const evidenceTitle = document.getElementById('evidence-title');
@@ -2883,6 +3606,10 @@
       const closeDialog = () => {
         if (!dialog.open) return;
 
+        if (activeLightboxCarousel) {
+          activeLightboxCarousel.goTo(galleryIndex, { instant: true });
+        }
+
         if (reducedMotion.matches) {
           dialog.classList.remove('is-open', 'is-closing');
           dialog.close();
@@ -2897,10 +3624,6 @@
           dialog.close();
         }, 320);
       };
-
-      galleryButtons.forEach((button, index) => {
-        button.addEventListener('click', () => openDialog(index));
-      });
 
       dialogPrevious.addEventListener('click', () => renderGalleryItem(galleryIndex - 1));
       dialogNext.addEventListener('click', () => renderGalleryItem(galleryIndex + 1));
