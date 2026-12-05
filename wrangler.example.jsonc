@@ -1,0 +1,9 @@
+{
+  // Example only. Confirm the existing Pages settings before adopting a root config.
+  "name": "REPLACE_WITH_EXISTING_PAGES_PROJECT_NAME",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [{"name": "ENQUIRY_GUARD", "class_name": "EnquiryGuard", "script_name": "portfolio-enquiry-guard"}]
+  }
+}
