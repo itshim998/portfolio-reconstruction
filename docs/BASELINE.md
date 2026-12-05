@@ -4,7 +4,7 @@ Upstream: https://github.com/psounak/portfolio
 
 Starting main: `59eb6eab03f284b35bfc9098025ef9526dd26678`.
 
-The repository contains only `index.html` (3,704 lines, CRLF). No build manifest, framework, Cloudflare configuration, CI, or repository instructions are present. Production responds through Cloudflare; its exact dashboard build settings are inaccessible. The implementation uses static documents and Pages Functions without a framework migration. Account-level hosting configuration must be confirmed before release.
+The repository contains only `index.html` (3,701 lines, CRLF). No build manifest, framework, Cloudflare configuration, CI, or repository instructions are present. Production responds through Cloudflare; its exact dashboard build settings are inaccessible. The implementation uses static documents and Pages Functions without a framework migration. Account-level hosting configuration must be confirmed before release.
 
 The existing `itshim998/portfolio` is **not a fork**. It is excluded from this assignment. The connector exposes no fork creation operation; the CLI has no authenticated GitHub host and the browser is signed out. Consequently this checkout has only a read-only `upstream` remote, with its push URL disabled. Work is preserved on `codex/portfolio-freelance-reconstruction`; it must be transferred to a genuine fork before a cross-repository draft PR can be created.
 

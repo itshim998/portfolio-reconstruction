@@ -1,0 +1,29 @@
+# Product verification and image provenance
+
+Captured on **5 December 2026** using Chromium 158 on Linux, at **1440 × 1000 CSS pixels**, device scale 1. Images contain no browser chrome, account credentials or real customer records. The original product repositories were read-only reference sources; no tracked changes, commits, pushes or deployments were made to them. Ignored local dependencies and demonstration runtime data were used for permitted local captures.
+
+| Product | Repository and inspected commit | Implementation evidence | Capture source and final assets |
+| --- | --- | --- | --- |
+| Izar | `itshim998/SentIQGPT-backend`, `master`, `af6defe1b8a0cde1e8776bbe076f9927b4d9e9fc` | Billing routes and Razorpay checkout/verification; durable memory processing; authenticated live sessions; image generation and search provenance implementation. Current live branding is Izar. Other approved capabilities are supported by the application source tree, current corporate product presentation and owner's explicit confirmation; the authenticated production features were not exercised. | **Blocked.** The live product presents sign-in and hides its conversation composer. No authorised test session or safe, working local demo was available. A login screenshot was deliberately excluded. The flagship composition explicitly marks its product image pending. No invented image or old branding is substituted. |
+| HireHR | `itshim998/hirehr`, `main`, `4cdfac9ada541430ca92d72575dab615d6119a5a` | Multiple business/service pages; Worker-side field validation; Turnstile; direct email service binding with Reply-To. The form transport is the Cloudflare email binding, not SMTP2GO. The paid commission and ongoing maintenance are owner-confirmed. | Live `https://hirehrservices.com/` homepage. `assets/projects/hirehr-1440.webp` and `hirehr-800.webp`. No live enquiry submitted. |
+| StudentOS | `itshim998/StudentOS`, `main`, `1bfa3b226b22e9982dcafd42aa7e3f6090a738af` | Read-only Classroom OAuth scopes and sync; study material generation and answer-sheet evaluation; per-user state, uploaded material handling and background jobs. Recovery is off/restricted by default and is not advertised. | Unmodified application running locally in its existing development/mock mode. The current live site did not progress beyond its startup screen in this environment. Used the repository's documented E2E onboarding flow with manually entered fictional subjects: Data Structures, Discrete Mathematics and Computer Networks, with December examination dates. Captured the populated **Courses** view. No Classroom account, paid API or private student record was used. `assets/projects/studentos-1440.webp` and `studentos-800.webp`. |
+| FieldLine | `itshim998/FieldLine`, `main`, `27bf37173611d17593291a8ab2923270863c0b8e` | CSV/XLSX schedule parser; field-report extraction; activity matching and review; trained anomaly artifact validation/inference; operational dashboard and role-specific UI. The local demo loaded its trained model artifacts successfully. | Unmodified local frontend and backend, SQLite database seeded by the repository's **Golden Demo** fixture. Captured the operational dashboard for fictional Refinery Expansion — Unit 4 at its documented snapshot date, **13 September 2026**. Its public deployment showed a connection problem; no production data was changed. `assets/projects/fieldline-1440.webp` and `fieldline-800.webp`. |
+| SentIQ Labs | `itshim998/SentIQ-Labs`, `main`, `088490d3cef6b508959f8eb63932055a6ee1cb08` | Server-backed contact handler with Resend; validation and spam controls; browser-only draft handoff into Izar. It is not presented as an external client commission. | Live `https://sentiqlabs.com/` corporate homepage. `assets/projects/sentiq-labs-1440.webp` and `sentiq-labs-800.webp`. No live enquiry submitted. |
+
+## Content decisions
+
+The five approved main project descriptions are retained verbatim in substance and order. No rates, fees, testimonials, client counts, revenue claims or years-of-experience claims are added. The current academic year is taken from the owner's supplied brief. Both existing internships and the theatre, reading, Wattpad and visual design material are preserved.
+
+No claim is made that Classroom supports submission or grading writeback, that recovery is generally enabled, that FieldLine has enterprise adoption, or that Izar has a proprietary foundation model. Izar's authenticated capabilities cannot be independently confirmed as live in this environment; implementation evidence and the owner's approved statements are distinguished above.
+
+## Other retained imagery
+
+The original Beyond section images were downloaded from the upstream's existing image URLs, resized and encoded as local WebP: `assets/beyond/theatre.webp`, `writing.webp` and `design.webp`. The British Council and Wattpad links are unchanged. These images were not generated or retouched to invent content.
+
+Manrope and IBM Plex Mono are self-hosted Latin WOFF2 files, obtained from Google Fonts with their accompanying OFL licences. Sharing images are simple locally rendered typography and grid graphics; they do not depict a product interface.
+
+## Image treatment
+
+All available product assets are genuine screenshot encodings. They have 800px and 1440px variants, explicit dimensions, lazy loading, reserved composition heights, project-specific mobile crops (including `fieldline-mobile.webp` and `sentiq-labs-mobile.webp`) and a continuous dark overlay. Styling changes visibility and crop on the website; it does not change the underlying application screenshot. Raw screenshots and larger review evidence are outside the production asset tree.
+
+The Izar image is a material unfinished requirement. The site must not be described as visually complete until an authorised current conversation screenshot replaces its explicit pending state and is evaluated on desktop and mobile.
