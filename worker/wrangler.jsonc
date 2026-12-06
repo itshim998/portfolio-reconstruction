@@ -1,9 +1,16 @@
 {
   "name": "portfolio-enquiry-guard",
   "main": "enquiry-guard.js",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-12-06",
   "workers_dev": false,
   "preview_urls": false,
   "durable_objects": {"bindings": [{"name": "ENQUIRY_GUARD", "class_name": "EnquiryGuard"}]},
-  "migrations": [{"tag": "v1", "new_sqlite_classes": ["EnquiryGuard"]}]
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["EnquiryGuard"]}],
+  "observability": {"enabled": true, "redact_query_string": true, "traces": {"enabled": true, "head_sampling_rate": 0.1}},
+  "env": {
+    "preview": {
+      "name": "portfolio-enquiry-guard-preview",
+      "durable_objects": {"bindings": [{"name": "ENQUIRY_GUARD", "class_name": "EnquiryGuard"}]}
+    }
+  }
 }

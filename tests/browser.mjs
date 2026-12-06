@@ -69,7 +69,6 @@ const report = {
   consoleErrors: [],
   stability: {},
   limitations: [
-    "Izar screenshot pending authenticated access",
     "UI delivery tests use isolated verification and provider stubs; no real email sent",
   ],
 };

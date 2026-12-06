@@ -1,4 +1,27 @@
-# Validation · 5 December 2026
+# Validation
+
+## Current release preparation · 6 December 2026
+
+The four PR #2 preparation gates are resolved. This evidence supersedes the historical blockers below. Production still requires separate post-merge verification.
+
+| Requirement | Current evidence |
+| --- | --- |
+| Genuine Izar image | Current authorised live session, fresh synthetic conversation, completed response and collapsed history. Two WebP variants integrated; desktop/mobile crop and contrast reviewed. |
+| Hosting compatibility | Workers Static Assets confirmed, including existing application, domains and upstream GitHub build connection. Active Wrangler config and API adapter target that mode. PR #1 reviewed and left unmerged. |
+| Dedicated infrastructure | Resend sending/receiving verified; five issued DNS records plus monitor-only DMARC; actual contact inbox; separate domain-restricted sending keys, managed widgets and SQLite guard Workers. Production secrets installed; active config applies public variables and binding on deployment. |
+| Actual receipt | Real preview submission accepted, provider reported delivered, actual inbox content and Reply-To read and verified. Preview-only provider failure retained fields and showed error. Restored-key retry was accepted and received separately. |
+
+Fresh checks:
+
+- `npm test`: 70 passed, zero failures/skips.
+- `npm run test:runtime`: compiled Workers entrypoint and native static assets; both documents, canonical Services redirect, CSP, custom 404, API JSON 404, method validation, real SQLite guard, acceptance, replay and rate limit passed. Outbound calls mocked only in this automated suite.
+- Browser suite: 13 groups passed, all nine widths plus landscape; zero unexpected console errors or automated axe violations. Image failures, keyboard flow, no-JavaScript content and form failures/retries passed. Chromium 158 was supplied by the registered `@sparticuz/chromium` package; the system launcher points to a missing binary.
+- Idle profile: zero mutations/layouts; approximately 1.97ms task duration over two seconds. No observed freeze.
+- Owner-approved public preview: real security headers and noindex, real Turnstile, live sender/guard and actual receiving inbox exercised.
+
+No new Lighthouse score is claimed: historical lab measurements predate this capture and adapter. Physical 120Hz/iOS, Firefox and WebKit remain unverified. No paid upgrade, unrelated repository change or Izar source modification occurred.
+
+## Historical report · 5 December 2026
 
 **Release recommendation: not ready for merge due to identified blockers.**
 

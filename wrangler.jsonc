@@ -1,0 +1,65 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sounakpoddar",
+  "account_id": "3d1ac15bdcb256e7d4148e169a23bd86",
+  "main": "worker/site.js",
+  "compatibility_date": "2026-10-06",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://sounakpoddar.com",
+    "ENQUIRY_FROM_EMAIL": "enquiries@sounakpoddar.com",
+    "ENQUIRY_TO_EMAIL": "contact@sounakpoddar.com",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGinJEfchkUNSVRW"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ENQUIRY_GUARD",
+        "class_name": "EnquiryGuard",
+        "script_name": "portfolio-enquiry-guard"
+      }
+    ]
+  },
+  "env": {
+    "preview": {
+      "name": "sounakpoddar-preview",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "SITE_ORIGIN": "https://sounakpoddar-preview.psounak123.workers.dev",
+        "ENQUIRY_FROM_EMAIL": "enquiries@sounakpoddar.com",
+        "ENQUIRY_TO_EMAIL": "contact@sounakpoddar.com",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGinJcwxOy9PfPW1"
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "ENQUIRY_GUARD",
+            "class_name": "EnquiryGuard",
+            "script_name": "portfolio-enquiry-guard-preview"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 const WINDOW = 15 * 60 * 1000;
 const RETENTION = 24 * 60 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
-// The public Worker has no endpoint. Only the Pages Durable Object binding calls it.
+// The Worker has no public endpoint. Only the site's Durable Object binding calls it.
 export default { fetch: () => new Response("Not found", { status: 404 }) };
 
 export class EnquiryGuard {

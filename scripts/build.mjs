@@ -29,5 +29,5 @@ await writeFile(
   headers.replace("SCRIPT_HASHES", hashes.join(" ")),
 );
 console.log(
-  "Built static pages and local assets in dist/. Pages Functions remain in functions/.",
+  "Built allowlisted static pages and local assets in dist/. Workers API entrypoint remains outside public assets.",
 );

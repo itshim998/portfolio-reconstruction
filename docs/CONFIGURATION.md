@@ -1,68 +1,72 @@
 # Configuration and release checklist
 
-**Do not merge yet.** The Izar image, genuine fork workflow, production form configuration and mailbox receipt still require completion. No production settings were changed during this work.
+Updated 6 December 2026. The original Pages assumption is superseded by verified account state and the tested Workers adapter.
 
-## Hosting
+## Actual hosting
 
-The original repository has no Cloudflare configuration and only a static HTML document. Cloudflare is confirmed from the live response; the existing dashboard project name, deployment mode and build settings cannot be independently inspected with the available account access. This implementation targets **Cloudflare Pages**, using ordinary `index.html` and `services/index.html` routes and Pages Functions for `/api/*`.
+`sounakpoddar.com` and `www.sounakpoddar.com` belong to the existing **Workers Static Assets** application `sounakpoddar`, in account `3d1ac15bdcb256e7d4148e169a23bd86`. There are no Pages projects in this account. Workers Builds connects to `psounak/portfolio`, with `main` as production.
 
-Before merging, confirm that the existing project is Pages with Functions support. If it is Workers Static Assets or another setup, adapt and verify the Functions adapter first. Do not assume that a successful static upload enables the API.
+Root `wrangler.jsonc` preserves the Worker name and compatibility date, `2026-10-06`. It adds `worker/site.js`, routing `/api/enquiry-config` and `/api/enquiry` to the existing validated handlers. Unknown API paths return uncached JSON 404 responses. Documents and assets use the `ASSETS` binding and native static routing. `/services` redirects to `/services/`; missing pages use `404.html`. `_headers` is compiled with inline structured-data hashes.
 
-For Pages, the intended build command is `npm ci && npm run build`, output directory `dist`, repository root `/`, Node 22 or later. Functions are discovered from the root `functions/` directory. The build uses an explicit static-file allowlist: source, tests, worker configuration, documentation and environment files must not be published. `_routes.json` runs Functions only on `/api/*`; normal page requests remain static. A real `404.html` avoids an accidental single-page fallback.
+Workers Builds installs locked dependencies using `npm ci`. Production runs `npx wrangler deploy --env=''`; the existing nonproduction trigger runs `npx wrangler versions upload --env=''`. Wrangler's custom build runs `npm run build`. Node 22 or newer is required. Only allowlisted documents and assets are published from `dist`; source, tests, credentials and documentation stay outside it.
 
-`wrangler.example.jsonc` is a reference, not an active production configuration. Confirm the dashboard settings before adopting it. Keep preview and production environment values separate. Do not publish a test Turnstile key or mock mail configuration.
+PR #1's assets-only configuration was reviewed and is **not merged**. Its `assets.directory: "."` would expose repository files and does not provide the enquiry adapter. PR #2 contains the complete configuration for the existing hosting mode. `wrangler.example.jsonc` and Pages handlers remain alternative adapter references, not active deployment configuration.
 
-## Dedicated enquiry infrastructure
+## Dedicated resources
 
-The form uses a new, portfolio-specific Resend API key, a verified sender address and Turnstile. It does not reuse product credentials. No runtime JavaScript dependencies are added to the public pages.
+- Resend domain `sounakpoddar.com`: sending and receiving verified. Issued DKIM, return-path MX/SPF, Forge CNAME and receiving MX were added as DNS-only records. No existing mail records were present or replaced. DMARC starts at `p=none`.
+- `contact@sounakpoddar.com`: a real Resend inbox. View and reply through Resend's inbox interface.
+- Sender `enquiries@sounakpoddar.com`: separate production and preview API keys, sending-only and restricted to this domain. Tracking is disabled.
+- Production guard `portfolio-enquiry-guard`: SQLite Durable Object `EnquiryGuard`, migration `v1` applied once. Preview uses `portfolio-enquiry-guard-preview`. Neither exposes workers.dev or preview endpoints.
+- Separate managed Turnstile widgets authorise production and the exact isolated preview hostname. Verification checks the matching hostname and action `portfolio-enquiry`.
 
-A small **SQLite-backed Durable Object** provides transactional rate limiting and duplicate-request coordination across Cloudflare locations. Local memory and the per-location Cache API cannot provide that guarantee. It stores only keyed fingerprints, UUIDs, timestamps and delivery status; no raw address, enquiry text or email address. Records expire after 24 hours and are cleaned by alarms. This limited, expiring state is the reason for using storage; no CRM or enquiry database is introduced.
-
-The owner must create the separate `portfolio-enquiry-guard` Worker from `worker/wrangler.jsonc`, then bind its `EnquiryGuard` namespace to the existing Pages project as **`ENQUIRY_GUARD`**. The Worker has no public application endpoint (`workers_dev` and preview URLs disabled); its default fetch handler returns 404. Nothing was deployed during this assignment.
-
-Cloudflare supports SQLite-backed Durable Objects on its Free plan. Quota exhaustion must fail closed. Check the existing account plan and included quotas; do not upgrade to a paid plan as part of this work. Resend and Turnstile also need dedicated account configuration; choose their appropriate included/free service options rather than creating an unapproved paid subscription.
+The guard stores keyed fingerprints, UUIDs, timestamps and delivery status, expiring records after 24 hours. It stores no raw addresses, IPs or enquiry text. Infrastructure failures fail closed. No subscription upgrade, paid add-on or product credential reuse was performed.
 
 ## Environment contract
 
-| Name | Type | Required value / purpose |
+| Name | Kind | Configuration |
 | --- | --- | --- |
-| `SITE_ORIGIN` | Variable | `https://sounakpoddar.com`, no trailing slash. Exact browser origin and Turnstile hostname checks. Set an exact isolated origin separately for a preview. |
-| `RESEND_API_KEY` | Secret | New portfolio-only key permitted to send from the verified domain. |
-| `ENQUIRY_FROM_EMAIL` | Variable | Verified plain sender mailbox, e.g. `enquiries@sounakpoddar.com`. Do not enter a display-name wrapper. |
-| `ENQUIRY_TO_EMAIL` | Variable | `contact@sounakpoddar.com`. Use a controlled test recipient only in an isolated preview. |
-| `ENQUIRY_HASH_SECRET` | Secret | Independently generated random value of at least 32 characters. Keep stable through the 24-hour retry window. Never publish it. |
-| `TURNSTILE_SITE_KEY` | Variable | Portfolio widget public key. It is intentionally returned by `/api/enquiry-config`. |
-| `TURNSTILE_SECRET_KEY` | Secret | Matching private verification key. |
-| `ENQUIRY_GUARD` | Durable Object binding | Class `EnquiryGuard` in the separate `portfolio-enquiry-guard` Worker. |
+| `SITE_ORIGIN` | Variable | `https://sounakpoddar.com`; independent exact origin in preview |
+| `ENQUIRY_FROM_EMAIL` | Variable | `enquiries@sounakpoddar.com` |
+| `ENQUIRY_TO_EMAIL` | Variable | `contact@sounakpoddar.com` |
+| `TURNSTILE_SITE_KEY` | Public variable | Environment-specific key in Wrangler configuration |
+| `RESEND_API_KEY` | Secret | Installed separately on production and preview |
+| `TURNSTILE_SECRET_KEY` | Secret | Matching private key for each environment |
+| `ENQUIRY_HASH_SECRET` | Secret | Independent random 32-byte value per environment; stable through retry retention |
+| `ENQUIRY_GUARD` | Durable Object binding | Environment-specific guard Worker |
+| `ASSETS` | Static Assets binding | Built `dist` content only |
 
-Do not put secrets into repository files, build output, public JavaScript, PR text or screenshots. For local development, use an ignored `.dev.vars` only. There is no production bypass flag for verification, rate limiting or email sending.
+Production secrets are installed in the existing Worker. Public variables and cross-script binding are declared in active configuration and applied with application deployment. No verification bypass or fake success exists.
 
-## Mail and Turnstile checks before release
+## Preview and live verification
 
-1. Provision and verify that `contact@sounakpoddar.com` can receive mail. A DNS-over-HTTPS check on 5 December 2026 returned no MX answer for the domain. DNS alone cannot confirm a mailbox, and no test email was sent.
-2. Verify the sender domain with the email provider, using its exact account-issued DNS records. Configure SPF/DKIM and the domain's appropriate DMARC policy through the owner. No DNS records were changed here.
-3. Create the portfolio's Turnstile widget with `sounakpoddar.com` authorised. Set the matching key pair. Verification must return hostname `sounakpoddar.com` and action `portfolio-enquiry`. Use separate preview keys and origins.
-4. Configure the guard binding and all required environment values for the correct Pages environment. Redeploy only through the owner's authorised release process.
-5. In an isolated preview with authorised credentials, submit a controlled enquiry. Verify the provider acceptance, the actual recipient mailbox, message formatting and direct Reply-To. Repeat with an intentional provider failure and confirm that the browser reports failure.
-6. Record actual mailbox receipt before declaring the live pipeline operational. A successful provider API response means **accepted for delivery**, not inbox receipt. The UI uses that distinction.
+The owner explicitly approved `https://sounakpoddar-preview.psounak123.workers.dev` as a public preview. Assets carry `X-Robots-Tag: noindex, nofollow`. Preview has separate widget, sending key, hash secret and guard storage; only the intended owner mailbox receives synthetic tests.
 
-## Local checks
+On 6 December, the real preview form and widget submitted a controlled enquiry. The browser showed provider acceptance, Resend reported delivery, and the recipient inbox contained the expected text, HTML and `Reply-To: portfolio-demo@example.org`. A deliberately invalid preview-only sending key produced a visible error and retained the fields. Restoring the key allowed retry; a second message arrived. Production credentials were never changed for this failure test.
+
+Merge and deployment are separate events. After merging, verify production documents, headers, API configuration and an authorised synthetic submission. Local mocks and preview success alone do not prove production delivery.
+
+## Checks and maintenance
 
 ```sh
 npm ci
 npm run build
 npm test
 npm run test:runtime
-npx playwright install chromium
-npm run test:browser
-npx wrangler pages functions build --outdir ../functions-build
+CHROME_PATH=/tmp/chromium npm run test:browser
+npm run dev
 ```
 
-`CHROME_PATH` can select an already installed Chromium binary for `test:browser`. Browser evidence is written to `../review-evidence` or `REVIEW_DIR`. No production request or email is necessary for the automated suite. Local `wrangler pages dev dist` can exercise the Pages adapter; cross-script Durable Object testing additionally requires a local guard Worker binding. `npm run dev` intentionally does not deploy.
+The runtime suite bundles the actual Workers entrypoint and exercises static routing, CSP, custom 404, API dispatch, real SQLite state, replay and rate limiting. Only outbound verification/mail calls are mocked there. The browser suite independently covers responsive and failure behaviour. `npm run dev` is local and does not deploy.
+
+For an authorised guard update, run `npx wrangler deploy --config worker/wrangler.jsonc --env=''`; use `--env=preview` for preview. Inspect the deployed migration tag before changing migrations. Retain the `v1` entry; do not recreate namespaces.
+
+Rotate secrets through secure provider/Cloudflare workflows. Never place credentials in command arguments, source, public assets, screenshots or PR text. Keep production bindings out of other preview environments.
 
 ## References
 
-- https://developers.cloudflare.com/pages/functions/bindings/
+- https://developers.cloudflare.com/workers/static-assets/routing/worker-script/
+- https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/
 - https://developers.cloudflare.com/durable-objects/platform/pricing/
 - https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
 - https://resend.com/docs/api-reference/emails/send-email

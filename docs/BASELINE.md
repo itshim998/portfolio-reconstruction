@@ -1,5 +1,7 @@
 # Baseline audit · 5 December 2026
 
+**Historical baseline.** On 6 December the implementation was recovered from the verified fork `itshim998/portfolio-reconstruction`, published in upstream PR #2. Account inspection confirmed Workers Static Assets. The active adapter and current release evidence are in `CONFIGURATION.md` and `VALIDATION.md`. Observations below describe initial access, not current blockers. The unrelated `itshim998/portfolio` remains excluded; upstream git push remains disabled.
+
 Upstream: https://github.com/psounak/portfolio
 
 Starting main: `59eb6eab03f284b35bfc9098025ef9526dd26678`.
